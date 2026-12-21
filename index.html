@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded',temaBtn);</script>
 <div class="toast" id="toast"></div>
 
 <script>(function(){// Catálogo fora do Google: lê as peças publicadas no Apps Script (só campos públicos, sem custo).
-var API='COLE_AQUI_A_URL_DA_IMPLANTACAO/exec';try{var x=new XMLHttpRequest();x.open("GET",API+"?api=vitrine",false);x.withCredentials=false;x.send();if(x.status===200){var v=JSON.parse(x.responseText);var q=new URLSearchParams(location.search);v.peca=q.get("peca")||"";window.__GG__=v}}catch(e){window.__GG__={pub:[],whats:"",peca:"",erro:true}}})();</script>
+var API='https://script.google.com/macros/s/AKfycby4fWfIm9JKaNMgkJ9i0dRYzxpMEzlyRE9qsGVIKZq71REMVOMPATPfYHUIQyC3n8bY/exec';try{var x=new XMLHttpRequest();x.open("GET",API+"?api=vitrine",false);x.withCredentials=false;x.send();if(x.status===200){var v=JSON.parse(x.responseText);var q=new URLSearchParams(location.search);v.peca=q.get("peca")||"";window.__GG__=v}}catch(e){window.__GG__={pub:[],whats:"",peca:"",erro:true}}})();</script>
 <script>
 // Armazenamento seguro: em visualizadores com sandbox (ex.: app Claude no celular) o localStorage é bloqueado.
 // Nesse caso usa memória e o protótipo continua funcionando (só não guarda entre aberturas).
