@@ -2,6 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/icone-32.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gangsta Griffe">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ECEDEF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
 <title>Gangsta Griffe · Catálogo</title>
@@ -250,13 +257,28 @@ const WHATS=SRV?SRV.whats:(JSON.parse(store.get('gg_cfg')||'null')||{}).whats||'
 // Fotos de demonstração (somente protótipo): 3 imagens ilustrativas para testar o carrossel
 const demoFotos=l=>[['#1C1D21','#2A2C31'],['#25272C','#3A3D44'],['#1C1D21','#33363C']].map((c,k)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><text x="200" y="270" font-family="Georgia,serif" font-size="120" fill="#C9A227" text-anchor="middle">${l}</text><text x="200" y="330" font-family="Arial" font-size="18" letter-spacing="3" fill="#9C9C98" text-anchor="middle">FOTO ILUSTRATIVA ${k+1}</text></svg>`));
 let items=[
- {sku:'KT-001',name:'Kit Lacoste Fim de Ano (camiseta + bermuda + slide)',cat:'Lacoste',grp:'Kits',price:449.9,status:'ok',tam:['P','M','G','GG'],fotos:demoFotos('K')},
- {sku:'KT-002',name:'Kit Tommy Pro Fim de Ano',cat:'Tommy Hilfiger',grp:'Kits',price:399.9,status:'ultimas',tam:['M','G','GG']},
- {sku:'KT-003',name:'Kit Quik Responsa',cat:'Quiksilver',grp:'Kits',price:319.9,promo:289.9,status:'ultimas',tam:['P','M','G']},
- {sku:'PL-004',name:'Polo Lacoste Jacaré Grande',cat:'Lacoste',grp:'Polos',price:179.9,status:'ok',tam:['P','M','G','GG']},
- {sku:'CA-005',name:'Slide Nike Asuna',cat:'Nike',grp:'Calçados',price:149.9,status:'ultimas',tam:['38','39','40','41','42','43']},
- {sku:'CM-006',name:'Camiseta Zara Texturizada',cat:'Zara',grp:'Camisetas',price:129.9,status:'ok',tam:['P','M','G']},
- {sku:'BS-007',name:'Camiseta BOSS Básica',cat:'BOSS',grp:'Camisetas',price:159.9,status:'esgotado',tam:['M','G']},
+ {sku:'KT-001',name:"Kit Lacoste Ano Novo (camiseta + bermuda + slide)",cat:"Lacoste",grp:'Kits',price:449.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/kt-001-1.jpg", "fotos/kt-001-2.jpg", "fotos/kt-001-3.jpg"]},
+ {sku:'KT-002',name:"Kit Tommy Fim de Ano (camiseta + bermuda)",cat:"Tommy Hilfiger",grp:'Kits',price:399.9,status:'ok',tam:["M", "G", "GG"],fotos:["fotos/kt-002-1.jpg", "fotos/kt-002-2.jpg", "fotos/kt-002-3.jpg"]},
+ {sku:'KT-003',name:"Kit Quiksilver Preto (camiseta + bermuda + chinelo)",cat:"Quiksilver",grp:'Kits',price:319.9,promo:289.9,status:'ultimas',tam:["P", "M", "G"],fotos:["fotos/kt-003-1.jpg", "fotos/kt-003-2.jpg", "fotos/kt-003-3.jpg"]},
+ {sku:'PL-004',name:"Polo Lacoste Piquet",cat:"Lacoste",grp:'Polos',price:179.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/pl-004-1.jpg", "fotos/pl-004-2.jpg", "fotos/pl-004-3.jpg"]},
+ {sku:'CA-005',name:"Slide Nike Asuna",cat:"Nike",grp:'Calçados',price:149.9,status:'ultimas',tam:["38", "39", "40", "41", "42", "43"],fotos:["fotos/ca-005-1.jpg"]},
+ {sku:'OC-006',name:"Óculos Juliet 24K",cat:"Juliet",grp:'Óculos',price:159.9,status:'ok',tam:[],fotos:["fotos/oc-006-1.jpg"]},
+ {sku:'KT-007',name:"Kit Quiksilver Azul (camiseta + bermuda + chinelo)",cat:"Quiksilver",grp:'Kits',price:319.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/kt-007-1.jpg", "fotos/kt-007-2.jpg", "fotos/kt-007-3.jpg"]},
+ {sku:'KT-008',name:"Kit Quiksilver Branco (camiseta + bermuda)",cat:"Quiksilver",grp:'Kits',price:299.9,status:'ultimas',tam:["M", "G"],fotos:["fotos/kt-008-1.jpg", "fotos/kt-008-2.jpg", "fotos/kt-008-3.jpg"]},
+ {sku:'KT-009',name:"Kit Lacoste Verão (camiseta + short + slide)",cat:"Lacoste",grp:'Kits',price:429.9,promo:399.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/kt-009-1.jpg", "fotos/kt-009-2.jpg", "fotos/kt-009-3.jpg"]},
+ {sku:'CM-010',name:"Camiseta Louis Vuitton Relevo",cat:"Louis Vuitton",grp:'Camisetas',price:199.9,status:'ok',tam:["M", "G", "GG"],fotos:["fotos/cm-010-1.jpg", "fotos/cm-010-2.jpg"]},
+ {sku:'KT-011',name:"Kit BOSS (camiseta + calça jeans)",cat:"BOSS",grp:'Kits',price:369.9,status:'ultimas',tam:["M", "G", "GG"],fotos:["fotos/kt-011-1.jpg", "fotos/kt-011-2.jpg"]},
+ {sku:'CM-012',name:"Camiseta Tommy Básica",cat:"Tommy Hilfiger",grp:'Camisetas',price:99.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/cm-012-1.jpg"]},
+ {sku:'CA-013',name:"Chinelo Kenner",cat:"Kenner",grp:'Calçados',price:119.9,status:'ok',tam:["38", "39", "40", "41", "42", "43"],fotos:["fotos/ca-013-1.jpg"]},
+ {sku:'CA-014',name:"Slide Lacoste Croco",cat:"Lacoste",grp:'Calçados',price:139.9,status:'ok',tam:["38", "39", "40", "41", "42", "43"],fotos:["fotos/ca-014-1.jpg"]},
+ {sku:'BE-015',name:"Bermuda Tommy Tactel",cat:"Tommy Hilfiger",grp:'Bermudas e shorts',price:129.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/be-015-1.jpg", "fotos/be-015-2.jpg", "fotos/be-015-3.jpg"]},
+ {sku:'BE-016',name:"Short Lacoste Croco",cat:"Lacoste",grp:'Bermudas e shorts',price:139.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/be-016-1.jpg", "fotos/be-016-2.jpg", "fotos/be-016-3.jpg"]},
+ {sku:'TM-017',name:"Camisa Corinthians 25/26",cat:"Corinthians",grp:'Camisas de time',price:189.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/tm-017-1.jpg", "fotos/tm-017-2.jpg"]},
+ {sku:'TM-018',name:"Camisa Flamengo 25/26",cat:"Flamengo",grp:'Camisas de time',price:189.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/tm-018-1.jpg", "fotos/tm-018-2.jpg", "fotos/tm-018-3.jpg"]},
+ {sku:'TM-019',name:"Camisa São Paulo 25/26",cat:"São Paulo",grp:'Camisas de time',price:189.9,promo:169.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/tm-019-1.jpg", "fotos/tm-019-2.jpg"]},
+ {sku:'CM-020',name:"Camiseta Zara Texturizada",cat:"Zara",grp:'Camisetas',price:129.9,status:'ok',tam:["P", "M", "G"],fotos:["fotos/cm-020-1.jpg", "fotos/cm-020-2.jpg"]},
+ {sku:'CM-021',name:"Camiseta Listrada",cat:"Tommy Hilfiger",grp:'Camisetas',price:119.9,status:'ok',tam:["P", "M", "G", "GG"],fotos:["fotos/cm-021-1.jpg", "fotos/cm-021-2.jpg", "fotos/cm-021-3.jpg"]},
+ {sku:'OC-022',name:"Óculos Juliet Plasma",cat:"Juliet",grp:'Óculos',price:159.9,status:'esgotado',tam:[],fotos:["fotos/oc-022-1.jpg"]}
 ];
 // Se o CRM (protótipo) publicou peças neste navegador, usa elas
 if(SRV)items=SRV.pub.map(i=>({tam:[],...i}));
